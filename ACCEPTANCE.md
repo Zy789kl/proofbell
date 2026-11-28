@@ -44,6 +44,6 @@ moon package --list
 | 公开仓库和开发历史 | [公开 main](https://github.com/Zy789kl/proofbell/tree/main) 自初始课程审计逐步加入证据推导和可复现对照 |
 | 文档、样例和测试 | [README](README.md) 提供安装、命令和预期结果。CI 覆盖检查、构建、测试、样例复验和打包 |
 | 开源许可及来源 | [MIT](LICENSE)。核心使用 MoonBit 标准库，命令行使用 Node.js 内置模块，复验脚本使用 `moonbitlang/async`。README 记录构造样例及 AI 辅助范围 |
-| Mooncakes | `Zy789kl/proofbell@0.1.0` 已完成本地打包及解包验证。注册表发布和发布后的安装复验待完成 |
+| Mooncakes | [Zy789kl/proofbell@0.1.0](https://mooncakes.io/docs/Zy789kl/proofbell%400.1.0) 已发布。独立模块从注册表安装此版本，导入 `alignment` 和 `semantics`，JS 和 Wasm 均通过证据推导测试 |
 
-公开版本基线 `3940405` 的 [GitHub Actions](https://github.com/Zy789kl/proofbell/actions/runs/44100751103) 已通过。本轮新增验证的结果来自本地，须在推送后核对新提交对应的 CI。
+Mooncakes 0.1.0 的源码对应提交 `ba09f4e`，该提交的 [GitHub Actions](https://github.com/Zy789kl/proofbell/actions/runs/46123841539) 已通过。

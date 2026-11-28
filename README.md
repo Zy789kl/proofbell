@@ -1,6 +1,13 @@
 # Proofbell
 
-Proofbell 帮助教师在开课前核对课程目标、练习与考核。安装 [MoonBit](https://www.moonbitlang.com/download/) 和 [Node.js](https://nodejs.org/) 22.3 或更新版本，在仓库根目录运行以下示例。
+Proofbell 帮助教师在开课前核对课程目标、练习与考核。安装 [MoonBit](https://www.moonbitlang.com/download/) 和 [Node.js](https://nodejs.org/) 22.3 或更新版本。项目使用 moonc `0.10.20+65efd5b93` 验证。
+
+复验时可以先跑下面三组对照，再按[验收复验记录](ACCEPTANCE.md)运行完整检查。在已有 MoonBit 项目的根目录，可执行 `moon add Zy789kl/proofbell@0.1.0` 安装发布版本，调用方式见[教学证据规则](semantics/README.md)。
+
+```sh
+git clone https://github.com/Zy789kl/proofbell.git
+cd proofbell
+```
 
 ## 检查题目能否提供目标所需的证据
 
@@ -16,11 +23,9 @@ moon run brief -- semantics curricula/semantic/blueprint.json curricula/semantic
 
 ## 先校一次 AI 素养课
 
-项目使用 moonc `0.10.20+65efd5b93` 验证。克隆仓库后可运行基础审计：
+在仓库根目录运行基础审计。
 
 ```sh
-git clone https://github.com/Zy789kl/proofbell.git
-cd proofbell
 moon run brief -- audit curricula/ai-literacy/draft.json
 ```
 
@@ -84,8 +89,6 @@ moon package --list
 ```
 
 `moon package --list` 在本地构建发布包并列出包含的文件。可用包内的 `alignment/` 接入示例核对库的调用方式。
-
-十一月赛交付范围、对照结果及发布状态见 [验收复验记录](ACCEPTANCE.md)。
 
 项目按 MIT 许可证发布。核心逻辑与审阅单为原创实现，核心库只使用 MoonBit 标准库，命令行使用 Node.js 内置模块读写。仓库中的课程蓝图为构造样例，未使用学生档案、第三方试题库或私有课程材料。工具链生成的接口文件为 `pkg.generated.mbti`。
 

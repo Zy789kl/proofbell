@@ -42,8 +42,10 @@ moon package --list
 | --- | --- |
 | MoonBit 实现及工具链 | 推导在 `semantics/`，基础审计在 `alignment/`，命令行在 `brief/`。moon.mod 定义模块身份，CI 固定编译器和标准库版本 |
 | 公开仓库和开发历史 | [公开 main](https://github.com/Zy789kl/proofbell/tree/main) 自初始课程审计逐步加入证据推导和可复现对照 |
+| 本期开发成果 | [更新记录](CHANGELOG.md) 串联课程审计、改版检查和教学证据推导。三组对照可分别复验推导成功、证据缺失和情境复用 |
 | 文档、样例和测试 | [README](README.md) 提供安装、命令和预期结果。CI 覆盖检查、构建、测试、样例复验和打包 |
-| 开源许可及来源 | [MIT](LICENSE)。核心使用 MoonBit 标准库，命令行使用 Node.js 内置模块，复验脚本使用 `moonbitlang/async`。README 记录构造样例及 AI 辅助范围 |
+| 开源许可及来源 | [MIT](LICENSE)。核心使用 MoonBit 标准库，命令行使用 Node.js 内置模块，复验脚本使用 `moonbitlang/async` |
+| AI 辅助与教学判断 | [README](README.md) 记录 AI 辅助范围。[样例复核](curricula/review.md) 列出课程材料、评分依据及规则适用性的复核步骤 |
 | Mooncakes | [Zy789kl/proofbell@0.1.0](https://mooncakes.io/docs/Zy789kl/proofbell%400.1.0) 已发布。独立模块从注册表安装此版本，导入 `alignment` 和 `semantics`，JS 和 Wasm 均通过证据推导测试 |
 
-Mooncakes 0.1.0 的源码对应提交 `ba09f4e`，该提交的 [GitHub Actions](https://github.com/Zy789kl/proofbell/actions/runs/46123841539) 已通过。
+Mooncakes 0.1.0 的发布源码与 CI 可按固定提交核对。[源码快照](https://github.com/Zy789kl/proofbell/tree/ba09f4efd055b060c3728aac748a51fe00146fd8) · [发布源码的 CI](https://github.com/Zy789kl/proofbell/actions/runs/46123841539)

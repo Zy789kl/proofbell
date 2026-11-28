@@ -84,7 +84,33 @@ async fn verify_semantics(workshop : String, training : String) -> Unit {
       "findings": [
         {
           "witness": "assessment",
-          "candidates": [{ "transfer_from": "practice", .. }],
+          "candidates": [
+            {
+              "transfer_from": "practice",
+              "status": "supported",
+              "derivations": [
+                {
+                  "fact": "source-locator",
+                  "rubric": "提交新论文的 DOI 和精确段落",
+                  ..
+                },
+                { "fact": "source-excerpt", .. },
+                {
+                  "fact": "inspectable-source",
+                  "rule": "make-source-inspectable",
+                  ..
+                },
+                { "fact": "claim-comparison", .. },
+                {
+                  "fact": "verified-claim",
+                  "rule": "justify-claim",
+                  "premises": ["inspectable-source", "claim-comparison"],
+                  ..
+                },
+              ],
+              ..
+            },
+          ],
           ..
         },
       ],
@@ -101,7 +127,21 @@ async fn verify_semantics(workshop : String, training : String) -> Unit {
       "ready": false,
       "findings": [
         {
-          "candidates": [{ "missing_observations": ["claim-comparison"], .. }],
+          "candidates": [
+            {
+              "status": "missing_evidence",
+              "missing_observations": ["claim-comparison"],
+              "blocked_rules": [
+                {
+                  "rule": "justify-claim",
+                  "conclusion": "verified-claim",
+                  "missing": ["claim-comparison"],
+                  ..
+                },
+              ],
+              ..
+            },
+          ],
           ..
         },
       ],
@@ -125,6 +165,12 @@ async fn verify_semantics(workshop : String, training : String) -> Unit {
     invoke(["semantics", workshop, base + "teacher-profile.json"], 0),
   )
   assert_true(accessible is { "ready": true, .. })
+  // A valid profile for another course must fail as input, before evaluation.
+  assert_true(
+    invoke(["semantics", workshop, base + "independent.json"], 2)
+    .trim()
+    .is_empty(),
+  )
   let safety = @json.parse(
     invoke(["semantics", training, base + "training-profile.json"], 1),
   )

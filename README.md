@@ -78,11 +78,14 @@ moon run brief -- review-sheet curricula/ai-literacy/draft.json --output review.
 ```sh
 moon check --deny-warn
 moon test --deny-warn
+moon update
 moon run verify.mbtx --deny-warn
 moon package --list
 ```
 
 `moon package --list` 在本地构建发布包并列出包含的文件。可用包内的 `alignment/` 接入示例核对库的调用方式。
+
+十一月赛交付范围、对照结果及发布状态见 [验收复验记录](ACCEPTANCE.md)。
 
 项目按 MIT 许可证发布。核心逻辑与审阅单为原创实现，核心库只使用 MoonBit 标准库，命令行使用 Node.js 内置模块读写。仓库中的课程蓝图为构造样例，未使用学生档案、第三方试题库或私有课程材料。工具链生成的接口文件为 `pkg.generated.mbti`。
 

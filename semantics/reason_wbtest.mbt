@@ -38,6 +38,27 @@ test "a circular rule set needs an observable starting point" {
 }
 
 ///|
+test "one complete evidence route suffices even when an alternative is absent" {
+  let rules : Array[Rule] = [
+    {
+      id: "written-route",
+      needs: ["notation", "calculation"],
+      yields: "verified",
+    },
+    {
+      id: "oral-route",
+      needs: ["explanation", "counterexample"],
+      yields: "verified",
+    },
+  ]
+  let proof = close(fact_task("oral", ["explanation", "counterexample"]), rules)
+  assert_eq(proof.facts["verified"].rule, Some("oral-route"))
+  assert_eq(proof.facts["verified"].premises, ["explanation", "counterexample"])
+  let partial = close(fact_task("mixed", ["notation", "counterexample"]), rules)
+  assert_false(partial.facts.contains("verified"))
+}
+
+///|
 test "complete evidence in a guided assessment is not an independent witness" {
   let task = { ..fact_task("assessment", ["comparison"]), independent: false, }
   let proof = close(task, [])

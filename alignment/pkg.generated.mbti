@@ -35,7 +35,7 @@ pub(all) struct Blueprint {
   objectives : Array[Objective]
   evidence : Array[Evidence]
 }
-pub fn Blueprint::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Blueprint::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Blueprint::to_json(Self) -> @json.Json
 
 #derive(@json.ToJson)
@@ -72,7 +72,7 @@ pub(all) struct Evidence {
   points : Int32
   links : Array[Link]
 }
-pub fn Evidence::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Evidence::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Evidence::to_json(Self) -> @json.Json
 
 #derive(@json.ToJson)
@@ -105,7 +105,7 @@ pub(all) struct Link {
   points : Int32
   criterion : String
 }
-pub fn Link::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Link::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Link::to_json(Self) -> @json.Json
 
 #derive(@json.FromJson, @json.ToJson)
@@ -116,7 +116,7 @@ pub(all) struct Objective {
   minimum_points : Int32
   require_rehearsal : Bool
 }
-pub fn Objective::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Objective::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Objective::to_json(Self) -> @json.Json
 
 #derive(@json.ToJson)

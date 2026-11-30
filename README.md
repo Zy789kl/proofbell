@@ -1,6 +1,6 @@
 # Proofbell
 
-Proofbell 帮助教师在开课前核对课程目标、练习与考核。安装 [MoonBit](https://www.moonbitlang.com/download/) 和 [Node.js](https://nodejs.org/) 22.3 或更新版本。项目使用 moonc `0.10.20+65efd5b93` 验证。
+Proofbell 帮助教师在开课前核对课程目标、练习与考核。安装 [MoonBit](https://www.moonbitlang.com/download/) 和 [Node.js](https://nodejs.org/) 22.3 或更新版本。项目使用 moonc `1.0.0-rc1+3c0520448` 验证。
 
 复验时可以先跑下面三组对照，再按[验收复验记录](ACCEPTANCE.md)运行完整检查。在已有 MoonBit 项目的根目录，可执行 `moon add Zy789kl/proofbell@0.1.0` 安装发布版本，调用方式见[教学证据规则](semantics/README.md)。
 

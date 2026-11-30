@@ -192,11 +192,7 @@ pub fn analyze(
     profile_json.length() <= 2000000,
     "Profile exceeds two million code units",
   )
-  let json = @json.parse(
-    profile_json,
-    max_nesting_depth=12,
-    reject_duplicate_keys=true,
-  ) catch {
+  let json = @json.parse(profile_json, reject_duplicate_keys=true) catch {
     error =>
       raise InvalidProfile("Invalid profile JSON: \{@debug.to_string(error)}")
   }

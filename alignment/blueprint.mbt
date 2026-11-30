@@ -237,11 +237,7 @@ fn decode(text : String) -> Blueprint raise BlueprintError {
     "$",
     "input exceeds two million UTF-16 code units",
   )
-  let value = @json.parse(
-    text,
-    max_nesting_depth=12,
-    reject_duplicate_keys=true,
-  ) catch {
+  let value = @json.parse(text, reject_duplicate_keys=true) catch {
     err => raise InvalidBlueprint("Invalid JSON: \{@debug.to_string(err)}")
   }
   @json.from_json(value) catch {

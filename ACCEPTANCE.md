@@ -1,6 +1,6 @@
 # Proofbell 验收复验记录
 
-2026 年 11 月 28 日，按 [赛事官网](https://moonbitlang.github.io/Hackathon2026/) 和 [比赛章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd) 检查十一月赛交付。工具链版本门槛采用十月验收指南作参考，十一月的截止时间和操作流程以组委会通知为准。
+2026 年 11 月 30 日，按 [赛事官网](https://moonbitlang.github.io/Hackathon2026/) 和 [比赛章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd) 检查十一月赛交付。十一月验收指南要求 moonc 不低于 `1.0.0-rc1`，以北京时间 11 月 30 日 23:59 的公开仓库快照为准。
 
 ## 教研人员可以复验什么
 
@@ -18,7 +18,7 @@ Proofbell 接收课程蓝图和教师定义的评分证据规则。它逐题推�
 
 ## 在仓库根目录复跑
 
-使用 moonc `0.10.20+65efd5b93` 和 Node.js 22.3 或更新版本。
+使用 moonc `1.0.0-rc1+3c0520448` 和 Node.js 22.3 或更新版本。
 
 ```sh
 moon fmt --check
@@ -34,7 +34,7 @@ moon run verify.mbtx --deny-warn
 moon package --list
 ```
 
-本地 JS 通过 24 项测试，Wasm 通过 22 项。发布压缩包解压后重新通过类型检查、JS 测试、发布构建及端到端复验。另建独立模块，通过 `moon.work` 从解压包导入 `alignment` 和 `semantics`，在 JS 和 Wasm 上均得到预期的考核证据。
+RC1 本地复验通过 24 项 JS 测试、22 项 Wasm 测试、发布构建、端到端示例和打包。
 
 ## 提交与发布状态
 
@@ -46,6 +46,6 @@ moon package --list
 | 文档、样例和测试 | [README](README.md) 提供安装、命令和预期结果。CI 覆盖检查、构建、测试、样例复验和打包 |
 | 开源许可及来源 | [MIT](LICENSE)。核心使用 MoonBit 标准库，命令行使用 Node.js 内置模块，复验脚本使用 `moonbitlang/async` |
 | AI 辅助与教学判断 | [README](README.md) 记录 AI 辅助范围。[样例复核](curricula/review.md) 列出课程材料、评分依据及规则适用性的复核步骤 |
-| Mooncakes | [Zy789kl/proofbell@0.1.0](https://mooncakes.io/docs/Zy789kl/proofbell%400.1.0) 已发布。独立模块从注册表安装此版本，导入 `alignment` 和 `semantics`，JS 和 Wasm 均通过证据推导测试 |
+| Mooncakes | [Zy789kl/proofbell@0.1.0](https://mooncakes.io/docs/Zy789kl/proofbell%400.1.0) 已发布。独立模块从注册表安装此版本，在 RC1 下导入 `alignment` 和 `semantics`，JS 和 Wasm 均通过证据推导测试 |
 
 Mooncakes 0.1.0 的发布源码与 CI 可按固定提交核对。[源码快照](https://github.com/Zy789kl/proofbell/tree/ba09f4efd055b060c3728aac748a51fe00146fd8) · [发布源码的 CI](https://github.com/Zy789kl/proofbell/actions/runs/46123841539)
